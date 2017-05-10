@@ -13,4 +13,6 @@ paddle train \
   --test_all_data_in_one_period=1 \
   2>&1 | tee 'train.log'
 ```
+
+
 1. 最初通过swig暴露出来了一些python接口，然后当时可以通过裸掉这些接口的方式来实现一个python驱动的训练流程，
