@@ -49,3 +49,21 @@ graph由Node组成：
 ```
 
 Node中包含一个成员变量NodeAttrs,可以从NodeAttrs中获取到Op，而Op在注册的时候注册了一个AttriBute比如上边的`AddKernel`。于是和计算绑定在一起了。可以通过`string` ==> `OpKernel<gpu>` 找到这个对应的kernel。
+
+3. 一个Node中包含多个NodeEntry：NodeEntry的定义为如下，NodeEntry代表一个output data。NodeEntry是Symbol和Graph之间沟通的桥梁。
+```cpp
+/*! \brief an entry that represents output data from a node */
+struct NodeEntry {
+  /*! \brief the source node of this data */
+  NodePtr node;
+  /*! \brief index of output from the source. */
+  uint32_t index;
+  /*!
+   * \brief version of input Variable.
+   *  This field can only be nonzero when this->node is a Variable node.
+   *  version is increased by one each time a Variable get composed to a mutation Op.
+   *  This information can be helpful to decide order of operations when sequence of mutation happens.
+   */
+  uint32_t version;
+};
+```
