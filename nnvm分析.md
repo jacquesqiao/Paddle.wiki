@@ -42,3 +42,10 @@ void Op::UpdateAttrMap(const std::string& key,
   if (updater != nullptr) updater(value.get());
 }
 ```
+
+graph由Node组成：
+```cpp
+ * \brief Node represents an operation in a computation graph.
+```
+
+Node中包含一个成员变量NodeAttrs,可以从NodeAttrs中获取到Op，而Op在注册的时候注册了一个AttriBute比如上边的`AddKernel`。于是和计算绑定在一起了。可以通过`string` ==> `OpKernel<gpu>` 找到这个对应的kernel。
