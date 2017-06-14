@@ -13,14 +13,16 @@ int NNGraphCreate(SymbolHandle symbol, GraphHandle *graph) {
 ```
 2. register operator. kernel也是作为一种通用attr注册进去的，
 
- *  // registeration of oeprators
- *  // NOTE that the attr function can register any
- *  // additional attributes to the operator
- *  NNVM_REGISTER_OP(add)
- *  .describe("add two inputs together")
- *  .set_num_inputs(2)
- *  .set_attr<OpKernel>("OpKernel<gpu>", AddKernel)
- *  .include("ElementwiseOpAttr");
+```cpp
+// registeration of oeprators
+// NOTE that the attr function can register any
+// additional attributes to the operator
+NNVM_REGISTER_OP(add)
+.describe("add two inputs together")
+.set_num_inputs(2)
+.set_attr<OpKernel>("OpKernel<gpu>", AddKernel)
+.include("ElementwiseOpAttr");
+```
 
 set_attr实际上调用了UpdateAttrMap：
 
@@ -29,6 +31,7 @@ set_attr实际上调用了UpdateAttrMap：
 std::unordered_map<std::string, std::unique_ptr<any> > attr;
 ```
 
+```cpp
 // update attribute map
 void Op::UpdateAttrMap(const std::string& key,
                        std::function<void(any*)> updater) {
@@ -38,3 +41,4 @@ void Op::UpdateAttrMap(const std::string& key,
   if (value.get() == nullptr) value.reset(new any());
   if (updater != nullptr) updater(value.get());
 }
+```
