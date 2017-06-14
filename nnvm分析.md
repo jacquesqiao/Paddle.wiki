@@ -67,3 +67,18 @@ struct NodeEntry {
   uint32_t version;
 };
 ```
+
+Symbol对外提供的操作自己的接口，基本都是在操作
+```cpp
+  /*! \brief output entries contained in the symbol */
+  std::vector<NodeEntry> outputs;
+```
+
+例如：
+```cpp
+Symbol Symbol::CreateVariable(const std::string& name) {
+  Symbol s;
+  s.outputs.emplace_back(NodeEntry{CreateVariableNode(name), 0, 0});
+  return s;
+}
+```
