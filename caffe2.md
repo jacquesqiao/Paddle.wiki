@@ -90,3 +90,74 @@ class DAGNetBase : public NetBase {
   std::mutex run_in_progress_;
 };
 ```
+
+
+```cpp
+struct OperatorNode {
+  unique_ptr<OperatorBase> operator_;
+  vector<int> children_;
+  vector<int> parents_;
+  std::atomic<int> runtime_parent_count_;
+  bool is_chain_start_ = false;
+};
+```
+
+
+```cpp
+class OperatorBase {
+ public:
+  explicit OperatorBase(const OperatorDef& operator_def, Workspace* ws);
+  virtual ~OperatorBase() noexcept {}
+
+  virtual bool Run(int /* unused */ stream_id = 0) {}
+
+ private:
+  OperatorDef operator_def_;
+  vector<const Blob*> inputs_;
+  vector<Blob*> outputs_;
+};
+```
+
+```cpp
+bool DAGNetBase::Run() {
+  // 1. 初始化job queue
+  for (auto& value : initial_frontier_) {
+    job_queue_.Push(value);
+  }
+
+  //2. 等待执行完所有的任务
+  while (remaining_ops_ > 0) {
+    VLOG(2) << "Remaining ops to run: " << remaining_ops_;
+    cv_.wait(mutex_lock);
+  }
+
+  // 3. 启动任务线程
+  for (auto i = workers_.size(); i < num_workers_; ++i) {
+    VLOG(1) << "Start worker #" << i;
+    workers_.push_back(std::thread(&DAGNetBase::WorkerFunction, this));
+  }
+
+  return success_;
+}
+```
+
+```cpp
+void DAGNetBase::WorkerFunction() {
+  // WorkerFunctions() is an infinite loop until there are no more jobs to run.
+  while (true) {
+    int idx = 0;
+    if (!job_queue_.Pop(&idx)) {
+      return;
+    }
+    const auto& chain = execution_chains_[idx];
+    bool this_success = RunAt(execution_chains_[idx]);
+    for (const auto idx : chain) {
+        if (operator_nodes_[child].is_chain_start_) {
+          job_queue_.Push(child);
+        }
+      }
+    }
+    cv_.notify_one();
+  }
+}
+```
