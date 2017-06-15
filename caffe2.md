@@ -62,7 +62,7 @@ bool SimpleNet::RunAsync() {
 ```
 
 
-```
+```cpp
 class DAGNetBase : public NetBase {
  public:
   using ExecutionChains = std::unordered_map<int, std::vector<int>>;
