@@ -142,22 +142,82 @@ bool DAGNetBase::Run() {
 ```
 
 ```cpp
+bool DAGNetBase::Run() {
+  // 1, 初始化 job queue.
+  job_queue_ = caffe2::make_unique<SimpleQueue<int>>();
+  // 2, 启动工作线程
+  for (auto i = 0; i < num_workers_to_start; i++) {
+    workers_.push_back(std::thread(&DAGNetBase::WorkerFunction, this));
+  }
+  // 3. 开始向job queue塞任务。
+  for (auto& value : initial_frontier_) {
+    job_queue_->Push(value);
+  }
+  // 4. 等待任务完成
+  for (;;) {
+      if (remaining_ops_ == 0 || !success_) {
+        break;
+      }
+      cv_.wait(mutex_lock);
+  }
+  return success_;
+}
+```
+
+```cpp
 void DAGNetBase::WorkerFunction() {
-  // WorkerFunctions() is an infinite loop until there are no more jobs to run.
   while (true) {
+    // 1. 取出任务
     int idx = 0;
     if (!job_queue_.Pop(&idx)) {
       return;
     }
     const auto& chain = execution_chains_[idx];
+    // 2. 运行任务
     bool this_success = RunAt(execution_chains_[idx]);
     for (const auto idx : chain) {
         if (operator_nodes_[child].is_chain_start_) {
+          // 3. 放入新任务
           job_queue_.Push(child);
         }
       }
     }
     cv_.notify_one();
   }
+}
+```
+
+```cpp
+SimpleNet::SimpleNet(const NetDef& net_def, Workspace* ws)
+    : NetBase(net_def, ws) {
+  for (const OperatorDef& operator_def : net_def.op()) {
+    operators_.emplace_back(CreateOperator(operator_def, ws));
+  }
+}
+```
+
+```cpp
+unique_ptr<OperatorBase> CreateOperator(
+    const OperatorDef& operator_def, Workspace* ws) {
+  // 1, 检查 OpSchema 是否合法
+  auto* schema = OpSchemaRegistry::Schema(operator_def.type());
+  schema->Verify(operator_def);
+
+  // 2, 如果用户指定了engine，如果是gpu operator，engine就是CUDA，其他还可能是`EIGEN`,
+  // 例如： REGISTER_CPU_OPERATOR_WITH_ENGINE(Conv, EIGEN, EigenConvOp<float>);
+  if (operator_def.engine().size()) {
+    vector<string> engine_choices = split(',', operator_def.engine());
+    for (const string& engine : engine_choices) {
+      string key = operator_def.type() + "_ENGINE_" + engine;
+      auto op = TryCreateOperator(key, operator_def, ws);
+      if (op) {
+        return op;
+      }
+    }
+  }
+
+  // 3. 传建一个默认engine的，通过device_type
+  auto op = TryCreateOperator(operator_def.type(), operator_def, ws);
+  return op;
 }
 ```
