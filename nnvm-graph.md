@@ -55,3 +55,7 @@ class Symbol {
   std::vector<NodeEntry> outputs;
 };
 ```
+
+```cpp
+inline void DFSVisit(const std::vector<NodeEntry>& heads, FVisit fvisit);
+```
