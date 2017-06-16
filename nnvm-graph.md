@@ -59,3 +59,14 @@ class Symbol {
 ```cpp
 inline void DFSVisit(const std::vector<NodeEntry>& heads, FVisit fvisit);
 ```
+
+
+```python
+import mxnet as mx
+
+a = mx.sym.Variable('a')
+b = mx.sym.Variable('b')
+c = a + b
+
+print c.tojson()
+```
