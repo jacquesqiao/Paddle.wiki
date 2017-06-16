@@ -96,3 +96,55 @@ print c.tojson()
   "attrs": {"mxnet_version": ["int", 1000]}
 }
 ```
+
+```python
+import mxnet as mx
+data = mx.symbol.Variable('data')
+fc1 = mx.symbol.FullyConnected(data=data, name='fc1', num_hidden=128)
+mlp = mx.symbol.SoftmaxOutput(data=fc1, name='softmax')
+print mlp.tojson()
+```
+
+```json
+{
+  "nodes": [
+    {
+      "op": "null", 
+      "name": "data", 
+      "inputs": []
+    }, 
+    {
+      "op": "null", 
+      "name": "fc1_weight", 
+      "attr": {"num_hidden": "128"}, 
+      "inputs": []
+    }, 
+    {
+      "op": "null", 
+      "name": "fc1_bias", 
+      "attr": {"num_hidden": "128"}, 
+      "inputs": []
+    }, 
+    {
+      "op": "FullyConnected", 
+      "name": "fc1", 
+      "attr": {"num_hidden": "128"}, 
+      "inputs": [[0, 0, 0], [1, 0, 0], [2, 0, 0]]
+    }, 
+    {
+      "op": "null", 
+      "name": "softmax_label", 
+      "inputs": []
+    }, 
+    {
+      "op": "SoftmaxOutput", 
+      "name": "softmax", 
+      "inputs": [[3, 0, 0], [4, 0, 0]]
+    }
+  ], 
+  "arg_nodes": [0, 1, 2, 4], 
+  "node_row_ptr": [0, 1, 2, 3, 4, 5, 6], 
+  "heads": [[5, 0, 0]], 
+  "attrs": {"mxnet_version": ["int", 1000]}
+}
+```
