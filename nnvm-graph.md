@@ -32,3 +32,19 @@ class IndexedGraph {
   std::vector<uint32_t> control_deps_;
 };
 ```
+
+```cpp
+int NNGraphCreate(SymbolHandle symbol, GraphHandle *graph) {
+  Graph* g = new Graph();
+  g->outputs = static_cast<Symbol*>(symbol)->outputs;
+  *graph = g;
+}
+```
+
+```cpp
+int NNGraphGetSymbol(GraphHandle graph, SymbolHandle *symbol) {
+  Symbol* s = new Symbol();
+  s->outputs = static_cast<Graph*>(graph)->outputs;
+  *symbol = s;
+}
+```
