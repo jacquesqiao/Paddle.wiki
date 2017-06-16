@@ -48,3 +48,10 @@ int NNGraphGetSymbol(GraphHandle graph, SymbolHandle *symbol) {
   *symbol = s;
 }
 ```
+
+
+```cpp
+class Symbol {
+  std::vector<NodeEntry> outputs;
+};
+```
