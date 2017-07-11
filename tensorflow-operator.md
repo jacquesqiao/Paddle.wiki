@@ -6,7 +6,7 @@
 
 - 驱动device执行Compute的函数是 [executor::process](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/common_runtime/executor.cc.html#_ZN10tensorflow12_GLOBAL__N_113ExecutorState7ProcessENS1_10TaggedNodeEx)
 
-- 在executor中[构建需要的OpKernelContext和Opkernel](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/common_runtime/executor.cc.html#_ZN10tensorflow12_GLOBAL__N_113ExecutorState7ProcessENS1_10TaggedNodeEx)
+- 在executor中[构建需要的OpKernelContext和Opkernel](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/common_runtime/executor.cc.html#_ZN10tensorflow12_GLOBAL__N_113ExecutorState7ProcessENS1_10TaggedNodeEx), executor 调用[compute](http://yangff.coding.me/tf-doc/codebrowser/codebrowser/tensorflow/core/common_runtime/executor.cc.html#1208)
 
 ### shape infer
 
