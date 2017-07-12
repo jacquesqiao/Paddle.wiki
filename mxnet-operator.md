@@ -10,3 +10,6 @@ https://github.com/dmlc/mxnet/blob/master/src/c_api/c_api_ndarray.cc#L366
 
 ### 运行时寻找kernel
 https://github.com/dmlc/mxnet/blob/master/src/executor/attach_op_execs_pass.cc#L163
+
+### mxnet operator 注册机制详解
+https://github.com/dmlc/mxnet/issues/3248
