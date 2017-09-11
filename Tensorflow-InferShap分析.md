@@ -1,0 +1,1 @@
+比较直接的文档在：https://www.tensorflow.org/extend/adding_an_op
