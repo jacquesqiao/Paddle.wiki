@@ -85,6 +85,8 @@ std::unordered_map<string, const OpRegistrationData*> index_;
 ```
 而 OpRegistrationData 主要保存了
 ```cpp
+struct OpRegistrationData {
   OpDef op_def;
   OpShapeInferenceFn shape_inference_fn;
+}
 ```
