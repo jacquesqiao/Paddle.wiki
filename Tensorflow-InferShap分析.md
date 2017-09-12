@@ -40,3 +40,51 @@ struct OpRegistrationData {
 };
 ```
 主要是填写了op_def和shape_inference_fn这两个成员变量
+
+### 调用过程
+python call
+
+--> RunCppShapeInference(tensorflow/tensorflow/python/framework/cpp_shape_inference.cc)
+
+--> RunCppShapeInferenceImpl(tensorflow/tensorflow/python/framework/cpp_shape_inference.cc)
+
+---->
+```cpp
+  const OpRegistrationData* op_reg_data;
+  TF_RETURN_IF_ERROR(OpRegistry::Global()->LookUp(node.op(), &op_reg_data));
+
+  if (op_reg_data->shape_inference_fn == nullptr) {
+    return errors::InvalidArgument(
+        "No shape inference function exists for op '", node.op(),
+        "', did you forget to define it?");
+  }
+```
+
+--->  OpRegistry::LookUp(tensorflow/tensorflow/core/framework/op.h)
+
+--->  
+```cpp
+class OpListOpRegistry : public OpRegistryInterface {
+ public:
+  // Does not take ownership of op_list, *op_list must outlive *this.
+  OpListOpRegistry(const OpList* op_list);
+  ~OpListOpRegistry() override;
+  Status LookUp(const string& op_type_name,
+                const OpRegistrationData** op_reg_data) const override;
+
+ private:
+  // Values are owned.
+  std::unordered_map<string, const OpRegistrationData*> index_;
+};
+```
+
+### 结论
+OpRegistry里边存了一个全局Map，里边是
+```cpp
+std::unordered_map<string, const OpRegistrationData*> index_;
+```
+而 OpRegistrationData 主要保存了
+```cpp
+  OpDef op_def;
+  OpShapeInferenceFn shape_inference_fn;
+```
