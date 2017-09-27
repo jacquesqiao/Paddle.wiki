@@ -44,6 +44,10 @@ struct OpRegistrationData {
 ### 调用过程
 python call
 
+[call_cpp_shape_fn](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/framework/common_shapes.py#L684)
+
+[_call_cpp_shape_fn_impl](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/python/framework/common_shapes.py#L684)
+
 --> RunCppShapeInference(tensorflow/tensorflow/python/framework/cpp_shape_inference.cc)
 
 --> RunCppShapeInferenceImpl(tensorflow/tensorflow/python/framework/cpp_shape_inference.cc)
