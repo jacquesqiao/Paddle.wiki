@@ -1,0 +1,1 @@
+sgd, momentum, adam, adagrad
