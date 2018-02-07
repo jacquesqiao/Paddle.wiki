@@ -1,0 +1,4 @@
+1. 加速GPU编译过程。
+```
+cmake -DCUDA_ARCH_NAME=Auto
+```
