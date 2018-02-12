@@ -13,3 +13,5 @@
   // A and B are different Type.
   A* a = (A*)(new B()); // this is supported
   ```
+
+- C++的唯一定义原则：C++的每个变量，函数，类型，都应该有一个唯一定义。
