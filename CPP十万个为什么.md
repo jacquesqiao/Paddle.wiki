@@ -31,3 +31,7 @@
 
 ---
 - C++编译过程中，磁盘IO也是一个非常浪费时间的操作
+---
+- CPP 2.0的三大特性：类型带参数(模板)，多重继承，异常处理
+
+![image](https://user-images.githubusercontent.com/3048612/36532115-d7e0850c-17fa-11e8-9b2c-04fb37d4b137.png)
