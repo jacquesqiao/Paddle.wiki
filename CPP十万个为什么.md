@@ -25,3 +25,6 @@
 ![image](https://user-images.githubusercontent.com/3048612/36523315-f0df02d2-17db-11e8-888b-039e2b7fb55d.png)
 用上述方法可以实现一个模板类，这是没有模板的时候的最简实现
 
+---
+- 令人向往的工作环境
+![image](https://user-images.githubusercontent.com/3048612/36523905-d0d60406-17de-11e8-8d95-1bcdecce887d.png)
