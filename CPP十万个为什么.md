@@ -28,3 +28,6 @@
 ---
 - 令人向往的工作环境
 ![image](https://user-images.githubusercontent.com/3048612/36523905-d0d60406-17de-11e8-8d95-1bcdecce887d.png)
+
+---
+- C++编译过程中，磁盘IO也是一个非常浪费时间的操作
