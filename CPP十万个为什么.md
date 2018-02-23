@@ -35,3 +35,7 @@
 - CPP 2.0的三大特性：类型带参数(模板)，多重继承，异常处理
 
 ![image](https://user-images.githubusercontent.com/3048612/36532115-d7e0850c-17fa-11e8-9b2c-04fb37d4b137.png)
+
+---
+- 运行时类型识别
+![image](https://user-images.githubusercontent.com/3048612/36576266-8b3ceade-188a-11e8-9f11-e5f3a8dc3297.png)
