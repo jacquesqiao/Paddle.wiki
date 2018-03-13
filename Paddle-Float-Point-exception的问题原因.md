@@ -1,3 +1,6 @@
+## 原因分析
+
+
 ## batch_size 太大可能造成梯度爆炸
 
 https://github.com/PaddlePaddle/Paddle/issues/1189#issuecomment-273680299
