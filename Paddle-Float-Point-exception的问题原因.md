@@ -1,4 +1,5 @@
 ## batch_size 太大可能造成梯度爆炸
+
 https://github.com/PaddlePaddle/Paddle/issues/1189#issuecomment-273680299
 
 这个FPE会随着batch size改变而改变的原因，是在这里 https://github.com/PaddlePaddle/Paddle/blob/develop/python/paddle/trainer_config_helpers/optimizers.py#L375
